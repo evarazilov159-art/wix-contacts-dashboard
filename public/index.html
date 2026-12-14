@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contacts · Wix Dashboard</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">W</span> Contacts Manager</div>
+    <div class="conn" id="conn">Connecting to Wix…</div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Contacts</h1>
+        <p class="sub" id="summary">Loading…</p>
+      </div>
+      <button class="btn primary" id="addBtn">+ Add Contact</button>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search this page by name, email, phone or company" aria-label="Search contacts" />
+        <button class="btn ghost" id="refreshBtn" title="Reload from Wix">↻ Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Created</th><th class="right">Actions</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>No contacts yet. Click <b>+ Add Contact</b> to create the first one.</div>
+        <div class="loading" id="loading">Loading contacts…</div>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" id="prevBtn" disabled>← Prev</button>
+        <span id="pageInfo"></span>
+        <button class="btn ghost" id="nextBtn" disabled>Next →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / edit modal -->
+  <div class="overlay" id="formModal" hidden>
+    <form class="modal" id="form" novalidate>
+      <h2 id="formTitle">Add Contact</h2>
+      <div class="grid">
+        <label>First name<input name="firstName" autocomplete="off" /></label>
+        <label>Last name<input name="lastName" autocomplete="off" /></label>
+        <label class="full">Email<input name="email" type="email" autocomplete="off" /></label>
+        <label class="full">Phone<input name="phone" autocomplete="off" /></label>
+        <label>Company<input name="company" autocomplete="off" /></label>
+        <label>Job title<input name="jobTitle" autocomplete="off" /></label>
+      </div>
+      <p class="hint">At least a name, email or phone is required.</p>
+      <p class="form-error" id="formError" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Delete confirmation (in-page; no blocking window.confirm) -->
+  <div class="overlay" id="deleteModal" hidden>
+    <div class="modal small">
+      <h2>Delete contact?</h2>
+      <p id="deleteText"></p>
+      <p class="form-error" id="deleteError" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="button" class="btn danger" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
