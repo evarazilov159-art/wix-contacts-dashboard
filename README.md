@@ -8,7 +8,11 @@ It was written as the answer to this support ticket:
 
 - **No dependencies:** Node.js 18+ and nothing to `npm install`.
 - **About 300 lines** of plain JavaScript you can read in 10 minutes and lift into your own stack (Express, Next.js, etc.).
-- **Tested:** 7 automated tests run the full flow against a mock of the Wix API.
+- **Tested:** 7 automated tests run the full flow against a mock of the Wix API, and the dashboard was verified live against a real Wix site.
+- **Try it in 2 minutes, nothing to install:** open it in GitHub Codespaces (button below, steps in [section 2](#or-run-it-in-your-browser-with-github-codespaces)).
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/evarazilov159-art/wix-contacts-dashboard?quickstart=1)
+
 
 ![Dashboard](docs/screenshots/3-list.png)
 
@@ -51,6 +55,24 @@ cp .env.example .env        # then paste WIX_API_KEY and WIX_SITE_ID into .env
 npm start                   # → http://localhost:3000
 ```
 `.env` is in `.gitignore`, so the key never reaches GitHub.
+
+### Or: run it in your browser with GitHub Codespaces
+No Node.js or Git on your machine? Codespaces gives you a ready environment in the browser (Node is preinstalled).
+
+1. Click **[Open in GitHub Codespaces](https://codespaces.new/evarazilov159-art/wix-contacts-dashboard?quickstart=1)**, or on this repo: **Code → Codespaces → Create codespace on main**.
+2. In the terminal at the bottom, run:
+   ```bash
+   cp .env.example .env
+   ```
+   Open `.env` from the file list, paste your `WIX_API_KEY` and `WIX_SITE_ID`, and save (Cmd/Ctrl+S).
+   *Tip: if pasting into the terminal is blocked, paste in the editor instead, or allow clipboard access for the site in your browser.*
+3. Run:
+   ```bash
+   npm start
+   ```
+4. Click **Open in Browser** when prompted, or open the **Ports** tab → port **3000** → the globe icon. The header should read **"Connected to Wix (API key)"**.
+
+`.env` stays inside your codespace and is git-ignored, so don't commit it. Stop the codespace when you're done (**github.com/codespaces → ⋯ → Stop**).
 
 ### d. Run the tests (no Wix account needed)
 ```bash
